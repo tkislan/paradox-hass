@@ -6,10 +6,12 @@ dependencies = []
 
 [tool.uv]
 package = false
+# Home Assistant redirects orjson imports to meteorjson, a patched fork, but still pins the vulnerable orjson.
+exclude-dependencies = ["orjson"]
 
 [dependency-groups]
 dev = [
-    "pytest-homeassistant==2026.11.3",
+    "pytest-homeassistant==2026.12.2",
     "pytest-cov==7.1.0",
     "pytest-timeout==2.4.0",
     "ruff==0.17.6",
