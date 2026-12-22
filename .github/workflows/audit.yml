@@ -21,4 +21,10 @@ jobs:
           enable-cache: true
           cache-suffix: audit
       - run: uv export --locked --all-groups --no-emit-project --quiet --format pylock.toml --output-file "$RUNNER_TEMP/audit/pylock.toml"
-      - run: uv run --locked --only-group audit pip-audit --strict --locked "$RUNNER_TEMP/audit"
+      # Nothing here uses the affected ImageMath, and the fixed Pillow 13.1.0, due 2027-01-02, needs a uv override while Home Assistant pins 13.0.0.
+      - run: |
+          ignore=()
+          if [[ "$(date -u +%F)" < "2027-01-05" ]]; then
+            ignore=(--ignore-vuln CVE-2026-137940)
+          fi
+          uv run --locked --only-group audit pip-audit --strict --locked "${ignore[@]}" "$RUNNER_TEMP/audit"
