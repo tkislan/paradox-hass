@@ -19,7 +19,7 @@ dev = [
     "pytest-homeassistant==2026.12.3",
     "pytest-cov==7.1.0",
     "pytest-timeout==2.4.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
     "mypy==2.5.0",
 ]
 
